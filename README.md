@@ -24,4 +24,4 @@ If a build directory was configured with the old Visual Studio Segment Heap incl
 
 ## Verification
 
-The executable prints `Application is running.` and exits with code `0`. The project currently registers zero CTest tests.
+The executable opens a fixed-size **New Divide Engine** window. Minimize it, restore it, then close it and check that `$LASTEXITCODE` is `0`. The project currently registers zero CTest tests.

@@ -1,9 +1,16 @@
 #include "Application.h"
 
-#include <iostream>
+#include "Platform/Windows/Win32Window.h"
+
+#include <cstdlib>
 
 int Application::Run()
 {
-	std::cout << "Application is running." << std::endl;
-	return 0;
+    nde::platform::Win32Window window;
+    if (!window.Create())
+    {
+        return EXIT_FAILURE;
+    }
+
+    return window.RunMessageLoop();
 }
