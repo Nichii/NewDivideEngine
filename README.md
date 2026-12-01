@@ -2,17 +2,26 @@
 
 ## Build
 
-On Windows, configure and build with the `x64-debug` preset from a Visual Studio Developer PowerShell initialized for the x64 toolchain:
+The Windows x64 build requires MSVC, a Windows SDK, CMake 3.24 or newer, and Ninja. From the repository root, use a Visual Studio Developer PowerShell initialized for the x64 toolchain.
+
+### Debug
 
 ```powershell
 cmake --preset x64-debug
-cmake --build out/build/x64-debug
+cmake --build --preset x64-debug
+.\out\build\x64-debug\NewDivideEngine\NewDivideEngine.exe
 ```
 
-## Tests
-
-Tests are enabled by default through CTest. Run them after configuring and building:
+### Release
 
 ```powershell
-ctest --test-dir out/build/x64-debug --output-on-failure
+cmake --preset x64-release
+cmake --build --preset x64-release
+.\out\build\x64-release\NewDivideEngine\NewDivideEngine.exe
 ```
+
+If a build directory was configured with the old Visual Studio Segment Heap include, run `cmake --fresh --preset x64-debug` or `cmake --fresh --preset x64-release` for that configuration before rebuilding.
+
+## Verification
+
+The executable prints `Application is running.` and exits with code `0`. The project currently registers zero CTest tests.

@@ -9,8 +9,11 @@ add_executable (NewDivideEngine
 "src/Application.cpp"
 )
 
-if (CMAKE_VERSION VERSION_GREATER 3.12)
-  set_property(TARGET NewDivideEngine PROPERTY CXX_STANDARD 20)
+target_compile_features(NewDivideEngine PRIVATE cxx_std_20)
+set_property(TARGET NewDivideEngine PROPERTY CXX_EXTENSIONS OFF)
+
+if (MSVC)
+  target_compile_options(NewDivideEngine PRIVATE /W4 /permissive-)
 endif()
 
 # TODO: Add tests and install targets if needed.
